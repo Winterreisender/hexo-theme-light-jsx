@@ -1,7 +1,4 @@
-
-
 import {useHexoContext} from '../_component/HexoContext';
-
 
 export default function Header() {
   const {config, theme, url_for} = useHexoContext();
@@ -14,7 +11,7 @@ export default function Header() {
     <nav id="main-nav" className="alignright">
       <ul>
         { Object.entries(theme.menu).map( ([k, v]) =>
-          <li key={k}><a href={ url_for(v) }>{ k }</a></li>
+          <li key={k}><a href={ url_for(v ?? '') }>{ k }</a></li>
         ) }
       </ul>
       <div className="clearfix"></div>

@@ -4,7 +4,7 @@ export default function Category({item}) {
   const { url_for } = useHexoContext();
 
   return <div className="categories">
-    { item.tags.map(x =>
+    { item.categories.map(x =>
       <a href={url_for(x.path)} key={x.path}> {x.name} </a>
     ) }
   </div>

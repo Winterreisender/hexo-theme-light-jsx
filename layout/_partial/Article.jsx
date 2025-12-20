@@ -1,16 +1,17 @@
 import { useHexoContext } from "../_component/HexoContext";
-import Gallery from "./post/Gallery"
+import Covers from "./post/Covers"
 import Title from "./post/Title"
 import PostTag from "./post/Tag"
 import PostCategory from "./post/Category"
 import Comment from "./Comment";
+import RawHtml from "../_component/RawHtml"
 
 export default function Article({item, index}) {
   const {theme, url_for, config} = useHexoContext();
 
   return <>
   <article id={`${item.layout}-${item.slug}`} className={`h-entry ${item.layout}`} itemProp="blogPost" itemScope itemType="https://schema.org/BlogPosting">
-    { item.photos && <Gallery item={item}></Gallery> }
+    { item.photos && <Covers item={item}></Covers> }
     <div className="post-content">
       <header>
         { item.layout != 'page' && <>
@@ -20,9 +21,7 @@ export default function Article({item, index}) {
         }
         <Title item={item} index={index} />
       </header>
-      { index ? item.excerpt && 'NO_EXCERPT' :
-        <div className="e-content entry" itemProp="articleBody" dangerouslySetInnerHTML={{__html: item.content}}></div>
-      }
+      <div className="e-content entry" itemProp="articleBody">{ <RawHtml>{ index ? (item.excerpt || item.content) : item.content }</RawHtml> }</div>
 
       <footer>
         {
@@ -41,6 +40,6 @@ export default function Article({item, index}) {
       </footer>
       </div>
     </article>
-    { !index && <Comment />}
+    { config.comment_provider && !index && <Comment />}
   </>
 }

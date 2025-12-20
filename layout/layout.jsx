@@ -7,7 +7,7 @@ import Head from "./_partial/Head"
 import Sidebar from "./_partial/Sidebar";
 
 export default function Layout(props) {
-  const { partial, body, config } = props;
+  const { body, config } = props;
 
   return <StrictMode><HexoContext value={props}>
     <html lang={config.language}>

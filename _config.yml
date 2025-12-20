@@ -1,7 +1,7 @@
 menu:
   Home:
   Archives: archives
-  Tags: tags
+  RSS: atom.xml
 
 widgets:
   # - InternalSearch # If the first letter is UpperCase, means a JSX widget.
@@ -12,22 +12,8 @@ widgets:
 
 excerpt_link: Read More
 
-twitter:
-  username:
-  show_replies: false
-  tweet_count: 5
-
 fancybox: true
+rss: true
 
-google_analytics:
-rss:
+comment_provider: null
 
-comment_provider: facebook
-# Disqus comment
-disqus_shortname:
-# Facebook comment
-facebook:
-  appid: # <appId>
-  comment_count: 5
-  comment_width: 840
-  comment_colorscheme: light

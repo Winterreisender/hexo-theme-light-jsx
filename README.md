@@ -8,26 +8,26 @@ A simple JSX version of [hexo-theme-light](https://github.com/hexojs/hexo-theme-
 > TIPS: This is designed as a template for writting your own Hexo theme instead of a production-level hexo theme.
 
 ```sh
-npm install react react-dom hexo-renderer-jsx html-react-parser
+npm install hexo-renderer-jsx html-react-parser
 ```
 
 ```diff
 _config.yml
 - theme: some-theme
-+ theme: light-jsx
++ theme: hexo-theme-light-jsx
 ```
 
 ## etc
 1. Some EJS widget are not reimplemented by design to show the compatibility for EJS.
-2. Some contents are not implemented like comments, fancybox, etc.
+2. Some contents are not implemented or re-implemented like comments, fancybox, etc.
 3. There're new 3 React component. `HexoContext` provdes a React context and hook for Hexo locals like `url_for`, `css`. `RawHtml` and `EjsPartial` are designed to work with `.ejs` files.
-
+4. gallery is renamed to Covers
 
 ## Checklist
 
-### `<head>`✅
+### ✅`<head>`
 
-- Use the proper [DOCTYPE](https://en.wikipedia.org/wiki/Document_Type_Declaration).
+- ✅Use the proper [DOCTYPE](https://en.wikipedia.org/wiki/Document_Type_Declaration).
   If you don't know which doctype you should use, `<!DOCTYPE html>` is recommended.
 - UTF8 charset
 
@@ -35,38 +35,39 @@ _config.yml
     <meta charset="utf-8">
     ```
 
-- Proper titles for different pages✅
-- Favicon support
+- ✅Proper titles for different pages
+- ✅Favicon support
 
     ``` html
     <link rel="icon" href="path/of/favicon">
     ```
 
-### Index
+### ✅Index
 
-- Only display excerpts. (Better with a "Read More" link)
-- [Pagination](https://hexo.io/docs/configuration.html#Pagination)
+- ✅Only display excerpts. (Better with a "Read More" link)
+- ✅[Pagination](https://hexo.io/docs/configuration.html#Pagination)
 
 ### Post
 
-- Display post categories and tags.
-- Disqus comment support.
-- Display the post date.
-- Support `photos` in front-matter.
-- Posts without title should be accessible.
+- ✅Display post categories and tags.
+- ⛔Disqus comment support.
+- ✅Display the post date.
+- ✅Support `photos` in front-matter.
+- ✅Posts without title should be accessible.
 
-### Performance⛔
 
-- Use [fragment_cache](https://hexo.io/docs/helpers.html#fragment_cache)
+### ⛔Performance
+
+- ⛔Use [fragment_cache](https://hexo.io/docs/helpers.html#fragment_cache)
   It caches render result across post/pages, see [#1769](https://github.com/hexojs/hexo/issues/1769) for the impact
 
 ### Optional
 
-- Responsive design
-- i18n
-- Post share
-- SEO
-- RSS [Autodiscovery](https://www.rssboard.org/rss-autodiscovery) support
+- ✅(but minimal) Responsive design
+- ✅(not tested) i18n
+- ❌(may see [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API)) Post share
+- ✅SEO
+- ✅RSS [Autodiscovery](https://www.rssboard.org/rss-autodiscovery) support
   * Example:
   ``` html
   <link rel="alternate" href="path/of/rss" type="application/atom+xml">
