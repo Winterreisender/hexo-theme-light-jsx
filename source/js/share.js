@@ -1,5 +1,6 @@
 document.querySelectorAll('.share-link').forEach((x) => {
   x.addEventListener("click", (e)=> {
+    e.preventDefault();
     const shareData = {
         title: x.dataset.shareTitle,
         url: x.dataset.shareUrl,
