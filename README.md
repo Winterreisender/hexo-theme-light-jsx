@@ -1,11 +1,10 @@
 # Light-JSX
 
-A simple JSX version of [hexo-theme-light](https://github.com/hexojs/hexo-theme-light).
+A minimal yet complete JSX implementation of [hexo-theme-light](https://github.com/hexojs/hexo-theme-light), with slight tweaks.   
+This is designed to be a template or kick starter for your own Hexo JSX theme.  
 
 
 ## Installation
-
-> TIPS: This is designed as a template for writting your own Hexo theme instead of a production-level hexo theme.
 
 ```sh
 npm install hexo-renderer-jsx html-react-parser
@@ -17,13 +16,11 @@ _config.yml
 + theme: hexo-theme-light-jsx
 ```
 
-## etc
-1. Some EJS widget are not reimplemented by design to show the compatibility for EJS.
-2. Some contents are not implemented or re-implemented like comments, fancybox, etc.
-3. There're new 3 React component. `HexoContext` provdes a React context and hook for Hexo locals like `url_for`, `css`. `RawHtml` and `EjsPartial` are designed to work with `.ejs` files.
-4. gallery is renamed to Covers
+## Dependencies
+1. `hexo-renderer-jsx@^2.0.0`
+2. `html-react-parser@^5.2.11` only used for `<RawHtml>` and has some alternatives inside `RawHtml.jsx`.
 
-## Checklist
+## Compatibility
 
 ### ✅`<head>`
 
@@ -65,7 +62,7 @@ _config.yml
 
 - ✅(but minimal) Responsive design
 - ✅(not tested) i18n
-- ❌(may see [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API)) Post share
+- ✅(added with [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API)) Post share
 - ✅SEO
 - ✅RSS [Autodiscovery](https://www.rssboard.org/rss-autodiscovery) support
   * Example:
@@ -90,6 +87,16 @@ _config.yml
     <% } %>
     ```
   * If you decide to support autodiscovery, we recommend checking the updates of [hexo-generator-feed](https://github.com/hexojs/hexo-generator-feed/releases) (or any other RSS plugin that your theme prefers) from time to time. The configuration and functionality of an RSS plugin may change over time.
+
+
+## What's changed comparing to hexo-theme-light
+1. Some EJS widget are not reimplemented by design to show the compatibility for EJS.
+2. There're 3 util React components. 
+  - `HexoContext` provdes a React context and a hook for Hexo locals like `url_for`, `css`. 
+  - `RawHtml` and `EjsPartial` are designed to work with `.ejs` files and other Hexo APIs.
+3. Some behaviors are slightly changed, eg. always show `Read More` in index, and move tags and categories to the right.
+4. Fancybox is update to v6, a `Share` button is added using `Web Share API` for passing the `hexo-theme-unit-test`
+
 
 
 ## License

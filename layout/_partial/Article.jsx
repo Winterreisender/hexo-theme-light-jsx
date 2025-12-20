@@ -24,18 +24,20 @@ export default function Article({item, index}) {
       <div className="e-content entry" itemProp="articleBody">{ <RawHtml>{ index ? (item.excerpt || item.content) : item.content }</RawHtml> }</div>
 
       <footer>
-        {
-          index && item.excerpt &&
-          <div className="alignleft">
-            <a href={url_for(item.path) + '#more'} className="more-link">{theme.excerpt_link}</a>
-          </div>
-        }
-        {
-          !index && item.tags && item.tags.length>0       && <PostTag      item={item} index={index} />
-        }
-        {
-          item.categories     && item.categories.length>0 && <PostCategory item={item} index={index} />
-        }
+        <div className="alignleft">
+          {
+            index && <a href={url_for(item.path) + '#more'} className="more-link">{theme.excerpt_link}</a>
+          }
+          <a data-share-url={url_for(item.path, {relative: false})} data-share-title={item.title} href='#' className="share-link">{theme.share_link}</a>
+        </div>
+        <div className="alignright">
+          {
+            item.tags && item.tags.length>0       && <PostTag      item={item} index={index} />
+          }
+          {
+            item.categories     && item.categories.length>0 && <PostCategory item={item} index={index} />
+          }
+        </div>
         <div className="clearfix"></div>
       </footer>
       </div>

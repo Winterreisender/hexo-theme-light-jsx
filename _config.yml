@@ -11,6 +11,7 @@ widgets:
   - archive
 
 excerpt_link: Read More
+share_link: Share
 
 fancybox: true
 rss: true

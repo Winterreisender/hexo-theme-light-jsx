@@ -1,5 +1,4 @@
 import {useHexoContext} from '../_component/HexoContext';
-import RawHtml from '../_component/RawHtml';
 
 function FancyBoxScripts() {
   return <>
@@ -13,5 +12,6 @@ export default function BodyScripts() {
   const {theme} = useHexoContext();
   return <>
     { theme.fancybox ? <FancyBoxScripts /> : <></> }
+    <script src="/js/share.js"></script>
   </>
 }
