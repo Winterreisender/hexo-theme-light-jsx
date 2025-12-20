@@ -17,7 +17,7 @@ function Item({ item }) {
 }
 
 export default function Archive() {
-  const {page, __} = useHexoContext();
+  const {page, tag, category, __} = useHexoContext();
   let title = '';
   if (page.category) title = page.category;
   if (page.tag) title = page.tag;

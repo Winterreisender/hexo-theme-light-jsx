@@ -31,8 +31,8 @@ export default function Head() {
     <meta property="og:image" content={ page.cover || config.cover } />
 
     <RawHtml>{ favicon_tag('favicon.png') }</RawHtml>
-    { config.feed && <RawHtml>{feed_tag()}</RawHtml> }
-    { !config.feed && theme.rss && <RawHtml>{feed_tag(theme.rss)}</RawHtml> }
+    { config.feed && <RawHtml>{ feed_tag() }</RawHtml> }
+    { !config.feed && theme.rss && <RawHtml>{ feed_tag(theme.rss) }</RawHtml> }
     <RawHtml>{ css('css/style.css') }</RawHtml>
     {/* <RawHtml>{'<!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->'}</RawHtml>*/}
   </head>

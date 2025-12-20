@@ -1,8 +1,8 @@
 import { useHexoContext } from "../_component/HexoContext";
 import Gallery from "./post/Gallery"
 import Title from "./post/Title"
-import {Tag as PostTag} from "./post/Tag"
-import {Category as PostCategory} from "./post/Category"
+import PostTag from "./post/Tag"
+import PostCategory from "./post/Category"
 import Comment from "./Comment";
 
 export default function Article({item, index}) {
